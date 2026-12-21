@@ -24,7 +24,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx vite build --base=/orbital-ricochet-rodeo/
+      - run: npx vite build --base=/orbital-ricochet-rodeo-v2/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
