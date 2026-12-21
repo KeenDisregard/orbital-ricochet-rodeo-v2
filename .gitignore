@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+build/
+dist/
+dist-ssr/
+test-results/
+playwright-report/
+blob-report/
+*.local
+backend/go-precompute/precompute.exe

@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-19T18:28:00Z",
+  "config": {
+    "hours": 24,
+    "interval": 1,
+    "format": "binary",
+    "precision": "both"
+  },
+  "groups": [
+    {
+      "group": "synthetic",
+      "satellites_total": 100,
+      "satellites_successful": 100,
+      "satellites_failed": 0,
+      "satellite_files": [
+        {
+          "group": "synthetic",
+          "file": "synthetic.eph",
+          "type": "binary",
+          "precision": "float32",
+          "count": 100,
+          "tle_file": "synthetic-tles.json"
+        },
+        {
+          "group": "synthetic",
+          "file": "synthetic.ca.eph",
+          "type": "binary",
+          "precision": "float64",
+          "count": 100,
+          "tle_file": "synthetic-tles.json"
+        }
+      ],
+      "generation_time_s": 0.0,
+      "propagation_time_s": 3.43,
+      "total_bytes": 8648000,
+      "avg_bytes_per_sat": 86480,
+      "avg_time_per_sat_s": 0.034
+    }
+  ]
+}

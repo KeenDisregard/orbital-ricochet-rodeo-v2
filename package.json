@@ -1,0 +1,41 @@
+{
+  "name": "orbital-ricochet-rodeo",
+  "license": "MIT",
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "generate-sats": "go run -C backend/go-precompute . -tles ../../public/data/ephemerides/synthetic-tles.json -output ../../public/data/ephemerides/synthetic.eph -workers 16",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "benchmark": "node scripts/benchmark-scale.mjs",
+    "benchmark:pacing": "node scripts/benchmark-1m-pacing.mjs",
+    "benchmark:1m": "node scripts/benchmark-1m-pacing.mjs",
+    "mutation": "node scripts/run-ast-mutation.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/react": "^19.2.9",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.182.0",
+    "@vitejs/plugin-react": "^5.1.2",
+    "esbuild": "0.27.2",
+    "jsdom": "^28.0.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.4",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.5.0",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "satellite.js": "^6.0.2",
+    "three": "^0.182.0",
+    "zustand": "^5.0.10"
+  }
+}

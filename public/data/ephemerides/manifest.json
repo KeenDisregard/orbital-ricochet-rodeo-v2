@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-19T18:28:00Z",
+  "config": {
+    "hours": 24,
+    "interval": 1,
+    "format": "binary",
+    "precision": "float32"
+  },
+  "groups": [
+    {
+      "group": "synthetic",
+      "satellites_total": 1000,
+      "satellites_successful": 1000,
+      "satellites_failed": 0,
+      "satellite_files": [
+        {
+          "group": "synthetic",
+          "file": "synthetic.eph",
+          "type": "binary",
+          "precision": "float32",
+          "count": 1000,
+          "tle_file": "synthetic-tles.json"
+        }
+      ],
+      "generation_time_s": 0.04,
+      "propagation_time_s": 40.76,
+      "total_bytes": 17319396,
+      "avg_bytes_per_sat": 17319,
+      "avg_time_per_sat_s": 0.041
+    },
+    {
+      "group": "go_verification",
+      "satellites_total": 2,
+      "satellites_successful": 2,
+      "satellites_failed": 0,
+      "satellite_files": [
+        {
+          "group": "go_verification",
+          "file": "go_verification.eph",
+          "type": "binary",
+          "precision": "float32",
+          "count": 2,
+          "tle_file": "regression.tle"
+        }
+      ],
+      "generation_time_s": 0.01,
+      "propagation_time_s": 0.01,
+      "total_bytes": 34804,
+      "avg_bytes_per_sat": 17402,
+      "avg_time_per_sat_s": 0.005
+    }
+  ]
+}

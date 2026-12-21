@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Spatial Indexer Benchmark</title>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #eee;
+        }
+
+        #results {
+            white-space: pre;
+            margin-top: 20px;
+        }
+
+        button {
+            font-size: 16px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Spatial Indexer Benchmark</h1>
+    <p>Tests rebuild performance for N satellites with random positions.</p>
+    <button id="run">Run Benchmark (100k satellites)</button>
+    <div id="results">Press button to start...</div>
+
+    <script type="module">
+        import { SpatialIndexer } from './src/services/SpatialIndexer.ts';
+
+        const resultsEl = document.getElementById('results');
+        const runBtn = document.getElementById('run');
+
+        function log(msg) {
+            resultsEl.textContent += msg + '\n';
+            console.log(msg);
+        }
+
+        function generateRandomPositions(count) {
+            // Generate random ECI coordinates (LEO to GEO range)
+            const positions = new Float32Array(count * 3);
+            for (let i = 0; i < count; i++) {
+                const radius = 7000 + Math.random() * 35000;  // 7k - 42k km
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+
+                positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+                positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+                positions[i * 3 + 2] = radius * Math.cos(phi);
+            }
+            return positions;
+        }
+
+        async function runBenchmark() {
+            const COUNT = 100000;
+            resultsEl.textContent = '';
+
+            log('='.repeat(50));
+            log(`Spatial Indexer Benchmark: ${COUNT.toLocaleString()} satellites`);
+            log('='.repeat(50));
+
+            // 1. Generate test data
+            log('\n[1] Generating random positions...');
+            const genStart = performance.now();
+            const positions = generateRandomPositions(COUNT);
+            const genTime = performance.now() - genStart;
+            log(`    Generated in ${genTime.toFixed(2)}ms`);
+
+            // 2. Create indexer
+            log('\n[2] Creating SpatialIndexer...');
+            const indexer = new SpatialIndexer(COUNT);
+            log('    Done.');
+
+            // 3. First rebuild (cold)
+            log('\n[3] First rebuild (cold)...');
+            const coldStart = performance.now();
+            indexer.rebuild(positions, COUNT);
+            const coldTime = performance.now() - coldStart;
+            log(`    Rebuild time: ${coldTime.toFixed(2)}ms`);
+            log(`    Result: ${coldTime < 16 ? 'PASS ✓' : 'FAIL ✗'} (target: <16ms)`);
+
+            // 4. Warm runs (average of 5)
+            log('\n[4] Warm rebuilds (average of 5)...');
+            let totalWarm = 0;
+            for (let i = 0; i < 5; i++) {
+                const start = performance.now();
+                indexer.rebuild(positions, COUNT);
+                totalWarm += performance.now() - start;
+            }
+            const avgWarm = totalWarm / 5;
+            log(`    Average rebuild time: ${avgWarm.toFixed(2)}ms`);
+            log(`    Result: ${avgWarm < 16 ? 'PASS ✓' : 'FAIL ✗'} (target: <16ms)`);
+
+            // 5. Query test (full range to verify correctness)
+            log('\n[5] Query range test...');
+            const MAX_MORTON = (1 << 30) - 1;  // Full 30-bit range
+            const queryStart = performance.now();
+            const results = indexer.queryRange(0, MAX_MORTON);  // Full range
+            const queryTime = performance.now() - queryStart;
+            log(`    Found ${results.length.toLocaleString()} satellites in ${queryTime.toFixed(2)}ms`);
+            log(`    Result: ${results.length === COUNT ? 'PASS ✓' : 'FAIL ✗'} (expected: ${COUNT.toLocaleString()})`);
+
+            log('\n' + '='.repeat(50));
+            log('Benchmark complete.');
+        }
+
+        runBtn.addEventListener('click', () => {
+            runBtn.disabled = true;
+            runBenchmark().then(() => {
+                runBtn.disabled = false;
+            });
+        });
+    </script>
+</body>
+
+</html>
