@@ -7,6 +7,8 @@ import type { OrbitControls } from 'three-stdlib';
 import type { TLE } from '../types/aerospace';
 import { getCanonicalSatKey, safeTwoline2satrec } from '../utils/tleCatalog';
 
+const MIN_CAMERA_EARTH_RADIUS_KM = 6650; // Safely above Earth (6,371 km) + clouds (6,392 km) + halo (6,560 km)
+
 interface Props {
     data: TLE[];
 }
@@ -81,6 +83,13 @@ export function CameraController({ data }: Props) {
                 }
 
                 orbitControls.update();
+
+                // Prevent curved-orbit tracking or manual zooming from pulling the camera inside Earth.
+                const earthDist = camera.position.length();
+                if (earthDist > 0 && earthDist < MIN_CAMERA_EARTH_RADIUS_KM) {
+                    camera.position.multiplyScalar(MIN_CAMERA_EARTH_RADIUS_KM / earthDist);
+                    orbitControls.update();
+                }
             }
         } catch {
             // Gracefully ignore malformed TLE or propagation errors
