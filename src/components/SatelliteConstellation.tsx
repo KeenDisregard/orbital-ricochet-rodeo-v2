@@ -59,6 +59,10 @@ export function SatelliteConstellation({ data }: Props) {
             visualRef.current.instanceColor.needsUpdate = true;
         }
         visualRef.current.count = 0;
+        // Keep a wide boundingSphere centered at origin so Three.js InstancedMesh
+        // raycasting tests orbital instances (r ~ 6,500-45,000 km) instead of culling
+        // against the default origin-centered unit sphere (r = 75 km inside Earth).
+        visualRef.current.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 200000);
     }, [data]);
 
     useFrame(() => {
